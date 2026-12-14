@@ -1,10 +1,12 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from agent import ask
 
 app = FastAPI(title="MkDocs guide agent")
+app.mount("/screenshots", StaticFiles(directory="screenshots"), name="screenshots")
 
 
 class Question(BaseModel):
@@ -13,7 +15,7 @@ class Question(BaseModel):
 
 @app.get("/", include_in_schema=False)
 def home():
-    return FileResponse("index.html")
+    return FileResponse("index.html", headers={"Cache-Control": "no-cache"})
 
 
 @app.post("/ask")

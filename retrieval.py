@@ -129,10 +129,10 @@ def load(name):
             json.loads((CACHE / f"{name}.json").read_text(encoding="utf8")))
 
 
-def search(query, images=False):
+def search(query, images=False, limit=3):
     index, rows = load("images" if images else "docs")
     model = encoder(CLIP + "text" if images else TEXT)
-    scores, ids = index.search(normalized(model.embed([query])), min(3, index.ntotal))
+    scores, ids = index.search(normalized(model.embed([query])), min(limit, index.ntotal))
     return [dict(rows[i], cosine=round(float(s), 4)) for i, s in zip(ids[0], scores[0])]
 
 

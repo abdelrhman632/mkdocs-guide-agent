@@ -9,6 +9,13 @@ from samples import QUESTIONS
 
 
 class Checks(unittest.TestCase):
+    def test_screenshot(self):
+        from agent import search_mkdocs_docs
+        call, = direct_calls("Show a screenshot of the dark image")
+        hit = search_mkdocs_docs.invoke(call["args"])["images"][0]
+        self.assertEqual(hit["file"], "mkdocs_theme_dark_mode.png")
+        self.assertTrue((Path("screenshots") / hit["file"]).is_file())
+
     def test_clean(self):
         self.assertEqual(clean('!!! note'), '')
         self.assertEqual(clean('<b>[nav](#nav)</b>  `docs_dir`'), 'nav docs_dir')

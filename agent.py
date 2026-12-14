@@ -13,13 +13,20 @@ from langgraph.prebuilt import ToolNode, tools_condition
 
 from retrieval import search
 
+VISUAL = re.compile(r"\b(?:images?|screenshots?|photos?|diagrams?|pictures?|visuals?|look like)\b", re.I)
+
 
 @tool
 def search_mkdocs_docs(query: str) -> dict:
     """Search MkDocs user guides. Use setting names and include 'screenshot' for image requests."""
     result = {"guides": search(query)}
-    if re.search(r"image|screenshot|diagram|picture|visual|look like", query, re.I):
-        result["images"] = search(query, images=True)
+    if VISUAL.search(query):
+        matches = search(query, images=True, limit=100)
+        mode = re.search(r"\b(dark|light)\b", query, re.I)
+        if mode and not re.search(r"toggle|menu|switch", query, re.I):
+            filename = f"mkdocs_theme_{mode[1].lower()}_mode.png"
+            matches.sort(key=lambda hit: hit["file"] != filename)
+        result["images"] = matches[:3]
     return result
 
 
@@ -51,8 +58,8 @@ def direct_calls(question):
     """Route unambiguous intents, leaving ambiguous requests to Qwen."""
     calls = []
     setting = re.search(r"`([a-z][a-z0-9_]*)`", question)
-    visual = re.search(r"image|screenshot|diagram|picture|visual|look like", question, re.I)
-    if re.search(r"\b(mkdocs|nav|navigation|copyright|theme|docs_dir|site_name|plugins?)\b", question, re.I):
+    visual = VISUAL.search(question)
+    if visual or re.search(r"\b(mkdocs|nav|navigation|copyright|theme|docs_dir|site_name|plugins?)\b", question, re.I):
         query = question
         if not visual:
             if setting:

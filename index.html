@@ -13,6 +13,8 @@ button:disabled{opacity:.6}nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0
 nav button{font-size:14px;color:#195244;background:#e3eee5;padding:8px 12px}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}details{border-top:1px solid #cad6ce;padding:12px 0;font-size:15px}
 summary{cursor:pointer;font-weight:600}details pre{font:14px/1.5 monospace}
+figure{margin:0 0 24px}figure img{display:block;max-width:100%;height:auto;border-radius:12px;border:1px solid #cad6ce;cursor:zoom-in}
+figcaption{font-size:14px;margin-top:8px;color:#52645b}
 </style>
 <main>
 <header><span>MKDOCS / GUIDE AGENT</span><a href="/docs">API reference ↗</a></header>
@@ -35,11 +37,30 @@ $('form').onsubmit=async e=>{
  try{
   const r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:input.value})})
   if(!r.ok)throw Error(r.status===422?'Enter a question.':'Check Ollama and the local indexes.')
-  const data=await r.json();output.replaceChildren();add(output,'pre',data.answer)
+  const data=await r.json();output.replaceChildren()
+  const images=data.calls.flatMap(c=>c.result.images||[])
+  if(images.length){
+   const mode=data.question.match(/\b(dark|light)\b/i)
+   const preferred=mode&&!/toggle|switch|menu/i.test(data.question)
+     ? images.find(hit=>hit.file==='mkdocs_theme_'+mode[1].toLowerCase()+'_mode.png') : null
+   const hit=preferred||images[0]
+   const caption=hit.file.replace(/\.[^.]+$/,'').replace(/[_-]/g,' ').replace(/^mkdocs/i,'MkDocs')
+   const figure=add(output,'figure',''), link=add(figure,'a','')
+   link.target='_blank';link.rel='noopener'
+   const img=add(link,'img','');img.alt=caption
+   const label=add(figure,'figcaption',caption+' · Open full size ↗')
+   img.onerror=()=>{
+    img.onerror=()=>{img.remove();link.href=hit.url;link.textContent='Open original screenshot';label.remove()}
+    link.href=img.src=hit.url.replace('https://github.com/mkdocs/mkdocs/blob/','https://raw.githubusercontent.com/mkdocs/mkdocs/')
+   }
+   link.href=img.src='/screenshots/'+encodeURIComponent(hit.file)
+   const prose=data.answer.replace(/!?\[[^\]]*\]\(https?:\/\/[^)]+\.(?:png|svg)\)/gi,'')
+     .replace(/https?:\/\/\S+\.(?:png|svg)/gi,'').trim()
+   if(prose && !/^(here|this is|see|below|you can find)[^.!?]*:?$/i.test(prose))add(output,'pre',prose)
+  }else add(output,'pre',data.answer)
   if(!data.calls.length)add(output,'small','No tools used')
   for(const c of data.calls){
    const d=add(output,'details','');add(d,'summary',c.tool+' · '+Object.values(c.args).join(' '))
-   if(c.result.images)d.open=true
    for(const hit of [...(c.result.images||[]),...(c.result.guides||[])]){
     const a=add(d,'a',(hit.heading||hit.file)+' · '+hit.cosine+' ↗');a.href=hit.url;a.target='_blank';a.rel='noopener'
     add(d,'pre',hit.text||'')

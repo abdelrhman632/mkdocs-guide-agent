@@ -18,6 +18,8 @@ python run.py
 
 Open [the app](http://127.0.0.1:8766/) or [interactive API docs](http://127.0.0.1:8766/docs). Send `{"question":"How do I add a page to the navigation?"}` to `POST /ask` for the answer, ordered calls, arguments and full results. Expand each tool in the UI to see sources and scores.
 
+On Windows, after setup, double-click `Start MkDocs.cmd` to open the app in your browser. This launcher uses port 8878 by default and selects a free port if needed. Try “Show a screenshot of the dark image” to see the original MkDocs screenshot inline. Click the image to open it at full size.
+
 The initial setup downloads Qwen and three ONNX encoders. FastEmbed caches weights alongside the generated indexes in `.cache/`. Keep the working directory fixed. Rebuild and restart after changing the guides. To reproduce this run, use the following commands before indexing if the shallow clone has advanced.
 
 ```bash
@@ -38,7 +40,7 @@ In prose, strip HTML tags, common link destinations and reference definitions, a
 ## 3. Embeddings
 
 - **Guide text** uses [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2), a compact 384-dimensional encoder that runs on CPU.
-- **Images** use the paired CLIP ViT-B/32 [vision](https://huggingface.co/Qdrant/clip-ViT-B-32-vision) and [text](https://huggingface.co/Qdrant/clip-ViT-B-32-text) encoders. The build embeds pixels from ten PNGs and one rasterized SVG in [docs/img](https://github.com/mkdocs/mkdocs/tree/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/img). A screenshot or diagram query searches that 512-dimensional space and returns ranked image links. Qwen receives metadata, so it cannot inspect individual pixels.
+- **Images** use the paired CLIP ViT-B/32 [vision](https://huggingface.co/Qdrant/clip-ViT-B-32-vision) and [text](https://huggingface.co/Qdrant/clip-ViT-B-32-text) encoders. The build embeds pixels from ten PNGs and one rasterized SVG in [docs/img](https://github.com/mkdocs/mkdocs/tree/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/img). A screenshot or diagram query searches that 512-dimensional space and displays the top image from the bundled screenshots. Explicit dark or light requests prioritize the matching theme screenshot. Expand the search results to see the original links and cosine scores. Qwen receives metadata, so it cannot inspect individual pixels.
 
 ## 4. Vector search
 
