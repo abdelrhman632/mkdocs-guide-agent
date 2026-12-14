@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MkDocs guide agent</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f7f2;color:#15322d;font:17px/1.55 system-ui;margin:0}
+main{width:min(92%,760px);margin:7vh auto}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ccd7ce;padding-bottom:14px;font:600 14px monospace}
+a{color:#116951}h1{font:normal clamp(36px,6vw,56px)/1.1 Georgia;margin:44px 0 22px}
+form{padding:16px;background:white;border-radius:16px;border:1px solid #cad6ce;box-shadow:0 6px 18px #14372a09}
+textarea{width:100%;border:0;resize:vertical;font:inherit;padding:6px;color:inherit}
+footer{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#52645b}
+button{background:#135944;color:white;padding:11px 20px;font:600 15px system-ui;border:0;border-radius:9px;cursor:pointer}
+button:disabled{opacity:.6}nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 32px}
+nav button{font-size:14px;color:#195244;background:#e3eee5;padding:8px 12px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}details{border-top:1px solid #cad6ce;padding:12px 0;font-size:15px}
+summary{cursor:pointer;font-weight:600}details pre{font:14px/1.5 monospace}
+</style>
+<main>
+<header><span>MKDOCS / GUIDE AGENT</span><a href="/docs">API reference ↗</a></header>
+<h1>What are you building?</h1>
+<form><textarea required maxlength="1600" rows="3" aria-label="Question" placeholder="Ask about your MkDocs site…"></textarea>
+<footer>Local Qwen · Africa/Cairo by default<button id="send">Ask guide →</button></footer></form>
+<nav></nav><section aria-live="polite"></section></main>
+<script>
+const $=s=>document.querySelector(s), input=$('textarea'), output=$('section')
+function add(parent,tag,text){
+ const el=document.createElement(tag);el.textContent=text;parent.append(el);return el
+}
+for(const [label,q] of Object.entries({
+ Navigation:'How do I add a page to the navigation?',Date:"What's today's date?",
+ Copyright:'Give me the `copyright` line for my mkdocs.yml with the current year.',
+ Screenshots:'Show me a screenshot of the MkDocs dark theme.',Help:'Hi, what can you help me with?'
+})) add($('nav'),'button',label).onclick=()=>{input.value=q;input.focus()}
+$('form').onsubmit=async e=>{
+ e.preventDefault();$('#send').disabled=true;output.textContent='Checking your question…'
+ try{
+  const r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:input.value})})
+  if(!r.ok)throw Error(r.status===422?'Enter a question.':'Check Ollama and the local indexes.')
+  const data=await r.json();output.replaceChildren();add(output,'pre',data.answer)
+  if(!data.calls.length)add(output,'small','No tools used')
+  for(const c of data.calls){
+   const d=add(output,'details','');add(d,'summary',c.tool+' · '+Object.values(c.args).join(' '))
+   if(c.result.images)d.open=true
+   for(const hit of [...(c.result.images||[]),...(c.result.guides||[])]){
+    const a=add(d,'a',(hit.heading||hit.file)+' · '+hit.cosine+' ↗');a.href=hit.url;a.target='_blank';a.rel='noopener'
+    add(d,'pre',hit.text||'')
+   }
+   if(!c.result.guides)add(d,'pre',JSON.stringify(c.result,null,2))
+  }
+ }catch(err){output.textContent=err.message}finally{$('#send').disabled=false}
+}
+</script></html>

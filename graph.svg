@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 280" width="820" height="280">
+<title>MkDocs guide agent flow</title>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#236954"/></marker></defs>
+<rect width="820" height="280" rx="18" fill="#f4f7f3"/>
+<g fill="none" stroke="#236954" stroke-width="2.5" marker-end="url(#arrow)">
+<path d="M132 80H224"/><path d="M430 80H662" stroke-dasharray="6 4"/>
+<path d="M369 119V196H460" stroke-dasharray="6 4"/><path d="M460 235H275V119"/>
+</g>
+<g text-anchor="middle" font-family="Arial,sans-serif" fill="#15372d" font-size="17">
+<rect x="28" y="56" width="104" height="48" rx="24" fill="#cee7d8"/><text x="80" y="86">Start</text>
+<rect x="226" y="41" width="204" height="78" rx="12" fill="#135944"/>
+<text x="328" y="73" fill="white" font-size="21" font-weight="bold">Agent</text><text x="328" y="98" fill="#d5f5ea" font-size="15">Route or answer</text>
+<rect x="665" y="56" width="120" height="48" rx="24" fill="#cee7d8"/><text x="725" y="86">End</text>
+<text x="545" y="64">Final answer</text><text x="432" y="160">Tool calls</text><text x="210" y="212">Results</text>
+<rect x="462" y="130" width="320" height="126" rx="12" fill="#fae8c5"/>
+<text x="622" y="163" font-size="20" font-weight="bold">ToolNode</text>
+<g font-family="monospace" font-size="16"><text x="622" y="198">search_mkdocs_docs(query)</text><text x="622" y="229">get_time(timezone)</text></g></g></svg>

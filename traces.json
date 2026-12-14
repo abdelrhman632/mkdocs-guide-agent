@@ -1,0 +1,107 @@
+[
+  {
+    "question": "How do I add a page to the navigation?",
+    "calls": [
+      {
+        "tool": "search_mkdocs_docs",
+        "args": {
+          "query": "nav navigation configuration How do I add a page to the navigation?"
+        },
+        "result": {
+          "guides": [
+            {
+              "file": "writing-your-docs.md",
+              "heading": "Writing your docs > File layout > Configure Pages and Navigation",
+              "text": "The above example will result in two navigation items being created at the top\nlevel and with their titles inferred from the contents of the Markdown file or,\nif no title is defined within the file, of the file name. To override the title\nin the nav setting add a title right before the filename.\n\nnav:\n  - Home: index.md\n  - About: about.md\n\nNote that if a title is defined for a page in the navigation, that title will be\nused throughout the site for that page and will override any title defined\nwithin the page itself.\n\nNavigation sub-sections can be created by listing related pages together under a\nsection title. For example:\n\nnav:\n  - Home: index.md\n  - User Guide:\n    - Writing your docs: writing-your-docs.md\n    - Styling your docs: styling-your-docs.md\n  - About:\n    - License: license.md\n    - Release Notes: release-notes.md",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md",
+              "cosine": 0.5498
+            },
+            {
+              "file": "writing-your-docs.md",
+              "heading": "Writing your docs > File layout > Configure Pages and Navigation",
+              "text": "The nav configuration setting in your mkdocs.yml file\ndefines which pages are included in the global site navigation menu as well as\nthe structure of that menu. If not provided, the navigation will be\nautomatically created by discovering all the Markdown files in the\ndocumentation directory. An automatically created\nnavigation configuration will always be sorted alphanumerically by file name\n(except that index files will always be listed first within a sub-section). You\nwill need to manually define your navigation configuration if you would like\nyour navigation menu sorted differently.\n\nA minimal navigation configuration could look like this:\n\nnav:\n  - index.md\n  - about.md\n\nAll paths in the navigation configuration must be relative to the docs_dir\nconfiguration option. If that option is set to the default value, docs, the\nsource files for the above configuration would be located at docs/index.md and\ndocs/about.md.",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md",
+              "cosine": 0.5482
+            },
+            {
+              "file": "customizing-your-theme.md",
+              "heading": "Customizing Your Theme > Using the theme custom_dir > Overriding Template Blocks",
+              "text": "* site_meta: Contains meta tags in the document head.\n* htmltitle: Contains the page title in the document head.\n* styles: Contains the link tags for stylesheets.\n* libs: Contains the JavaScript libraries (jQuery, etc) included in the page header.\n* scripts: Contains JavaScript scripts which should execute after a page loads.\n* analytics: Contains the analytics script.\n* extrahead: An empty block in the to insert custom tags/scripts/etc.\n* site_name: Contains the site name in the navigation bar.\n* site_nav: Contains the site navigation in the navigation bar.\n* search_button: Contains the search box in the navigation bar.\n* next_prev: Contains the next and previous buttons in the navigation bar.\n* repo: Contains the repository link in the navigation bar.\n* content: Contains the page content and table of contents for the page.\n* footer: Contains the page footer.",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/customizing-your-theme.md",
+              "cosine": 0.5261
+            }
+          ]
+        }
+      }
+    ],
+    "answer": "Add a page to navigation by defining it in the `nav` section of your `mkdocs.yml` file. Example:\n\n```yaml\nnav:\n  - Home: index.md\n  - About: about.md\n```\n\nPages are listed with a title (optional) followed by the relative file path. Subsections can be nested using indentation."
+  },
+  {
+    "question": "What's today's date?",
+    "calls": [
+      {
+        "tool": "get_time",
+        "args": {
+          "timezone": "Africa/Cairo"
+        },
+        "result": {
+          "timezone": "Africa/Cairo",
+          "local": "2026-12-14T16:06:46+02:00"
+        }
+      }
+    ],
+    "answer": "Today's date is December 14, 2026."
+  },
+  {
+    "question": "Give me the `copyright` line for my mkdocs.yml with the current year.",
+    "calls": [
+      {
+        "tool": "search_mkdocs_docs",
+        "args": {
+          "query": "copyright"
+        },
+        "result": {
+          "guides": [
+            {
+              "file": "configuration.md",
+              "heading": "Configuration > Project information > copyright",
+              "text": "Set the copyright information to be included in the documentation by the theme.\n\ndefault: null",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/configuration.md",
+              "cosine": 0.4915
+            },
+            {
+              "file": "localizing-your-theme.md",
+              "heading": "Localizing Your Theme > Contributing theme translations",
+              "text": "If a theme has not yet been translated into your language, feel free to\ncontribute a translation using the [Translation Guide].",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/localizing-your-theme.md",
+              "cosine": 0.2292
+            },
+            {
+              "file": "writing-your-docs.md",
+              "heading": "Writing your docs",
+              "text": "How to layout and write your Markdown source files.",
+              "url": "https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs/user-guide/writing-your-docs.md",
+              "cosine": 0.2194
+            }
+          ]
+        }
+      },
+      {
+        "tool": "get_time",
+        "args": {
+          "timezone": "Africa/Cairo"
+        },
+        "result": {
+          "timezone": "Africa/Cairo",
+          "local": "2026-12-14T16:06:47+02:00"
+        }
+      }
+    ],
+    "answer": "copyright: \"© 2026 Your Name\""
+  },
+  {
+    "question": "Hi, what can you help me with?",
+    "calls": [],
+    "answer": "I can assist with MkDocs-related questions, such as configuration, themes, or commands. For any technical query, I’ll refer to the official documentation. Let me know what you need!"
+  }
+]
